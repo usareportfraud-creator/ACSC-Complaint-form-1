@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CSC Grievance & Complaint Submission Portal | Concrete Sustainability Council Australia</title>
+    <meta name="description" content="Official grievance and complaint submission portal for the Concrete Sustainability Council (CSC), Sydney, Australia. File concerns, report certification misuse, and track case progress.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+/* ==========================================================================
+   CSC Grievance & Complaint Portal - Standalone Mobile-Optimized CSS
+   Concrete Sustainability Council (Sydney, Australia)
+   ========================================================================== */
+
+:root {
+    --primary: #00A859;
+    --primary-dark: #0B6E38;
+    --primary-hover: #008f4c;
+    --primary-light: #E6F7EF;
+    --primary-glow: rgba(0, 168, 89, 0.2);
+
+    --slate-900: #0F172A;
+    --slate-800: #1E293B;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-400: #94A3B8;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --slate-50:  #F8FAFC;
+
+    --gold-600: #D97706;
+    --gold-100: #FEF3C7;
+    --gold-50:  #FFFBEB;
+
+    --red-600: #DC2626;
+    --red-50:  #FEF2F2;
+
+    --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+    --shadow-glow: 0 0 25px rgba(0, 168, 89, 0.15);
+
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--slate-800);
+    background-color: var(--slate-50);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--slate-900);
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+code {
+    font-family: 'Space Grotesk', monospace;
+    background: var(--slate-100);
+    padding: 0.2rem 0.4rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+    color: var(--primary-dark);
+}
+
+/* Helper Utilities */
+.text-center { text-align: center; }
+.text-highlight { color: var(--primary); }
+.text-primary { color: var(--primary); }
+.hidden { display: none !important; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-end { display: flex; justify-content: flex-end; align-items: center; }
+.gap-xs { gap: 0.5rem; }
+.gap-sm { gap: 1rem; }
+.gap-md { gap: 1.5rem; }
+.gap-lg { gap: 2.5rem; }
+
+.mb-xs { margin-bottom: 0.5rem; }
+.mb-sm { margin-bottom: 1rem; }
+.mb-md { margin-bottom: 1.5rem; }
+.mb-lg { margin-bottom: 2.5rem; }
+.mt-xs { margin-top: 0.5rem; }
+.mt-sm { margin-top: 1rem; }
+.mt-md { margin-top: 1.5rem; }
+.mt-lg { margin-top: 2.5rem; }
+
+.grid-2-col { display: grid; grid-template-columns: repeat(2, 1fr); }
+.grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); }
+.grid-4-col { display: grid; grid-template-columns: repeat(4, 1fr); }
+.col-span-2 { grid-column: span 2; }
+
+@media (max-width: 900px) {
+    .grid-2-col, .grid-3-col, .grid-4-col { grid-template-columns: 1fr; }
+    .col-span-2 { grid-column: span 1; }
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    touch-action: manipulation;
+    min-height: 44px;
+}
+
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; min-height: 38px; }
+.btn-xs { padding: 0.3rem 0.6rem; font-size: 0.775rem; min-height: 32px; }
+.btn-lg { padding: 1rem 2rem; font-size: 1.05rem; min-height: 50px; }
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.btn-primary:hover, .btn-primary:active {
+    background-color: var(--primary-hover);
+    box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.btn-emerald {
+    background-color: #059669;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+}
+
+.btn-emerald:hover { background-color: #047857; }
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--slate-200);
+    color: var(--slate-700);
+}
+
+.btn-outline:hover {
+    background-color: var(--slate-100);
+    border-color: var(--slate-400);
+    color: var(--slate-900);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-info { background: var(--primary-light); color: var(--primary-dark); }
+.badge-warning { background: var(--gold-100); color: var(--gold-600); }
+.badge-success { background: #D1FAE5; color: #065F46; }
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 0.75rem 0;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-emblem svg {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--slate-900);
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.725rem;
+    color: var(--slate-500);
+    font-weight: 500;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--slate-600);
+    position: relative;
+    padding: 0.3rem 0;
+}
+
+.nav-link:hover, .nav-link.active { color: var(--primary-dark); }
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (max-width: 900px) {
+    .nav-menu { display: none; }
+    .brand-subtitle { display: none; }
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 4rem 0 3.5rem 0;
+    color: #ffffff;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0F172A 0%, #0B6E38 100%);
+}
+
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+
+.hero-bg-img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    opacity: 0.35;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 110, 56, 0.85) 100%);
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.pulse-dot {
+    width: 8px; height: 8px;
+    background-color: #10B981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10B981;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    max-width: 850px;
+}
+
+@media (max-width: 640px) {
+    .hero-title { font-size: 1.85rem; }
+    .hero-section { padding: 3rem 0 2.5rem 0; }
+}
+
+.hero-description {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 720px;
+    margin-bottom: 2rem;
+}
+
+.hero-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 800px;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+    .hero-stats-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+}
+
+.stat-icon {
+    width: 24px; height: 24px;
+    color: #34D399; flex-shrink: 0;
+}
+
+.stat-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+    .hero-cta-group .btn { width: 100%; }
+}
+
+/* Sections */
+.section { padding: 4rem 0; }
+
+@media (max-width: 640px) { .section { padding: 2.5rem 0; } }
+
+.bg-slate-light { background-color: #F1F5F9; }
+
+.section-header { margin-bottom: 2.5rem; }
+
+.section-subtitle {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+}
+
+.section-title {
+    font-size: 1.85rem;
+    color: var(--slate-900);
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) { .section-title { font-size: 1.45rem; } }
+
+.section-lead {
+    font-size: 1rem;
+    color: var(--slate-600);
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* Cards & Feature Cards */
+.card {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(0, 168, 89, 0.3);
+}
+
+.card-icon-box {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.bg-emerald-light { background-color: var(--primary-light); }
+.icon-emerald { color: var(--primary); width: 24px; height: 24px; }
+
+.bg-gold-light { background-color: var(--gold-100); }
+.icon-gold { color: var(--gold-600); width: 24px; height: 24px; }
+
+.card-title { font-size: 1.2rem; margin-bottom: 0.6rem; }
+.card-text { color: var(--slate-600); font-size: 0.9rem; margin-bottom: 1rem; }
+
+/* Checklist */
+.checklist {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.85rem;
+}
+
+.checklist li {
+    display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem;
+}
+
+.check-icon {
+    width: 18px; height: 18px;
+    color: var(--primary); flex-shrink: 0; margin-top: 0.15rem;
+}
+
+.checklist strong { display: block; color: var(--slate-900); font-weight: 600; }
+.checklist span { color: var(--slate-600); }
+
+/* Important Box */
+.important-box {
+    background: var(--gold-50);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+
+.note-item {
+    display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--slate-800);
+}
+
+.note-icon {
+    width: 16px; height: 16px; color: var(--gold-600); flex-shrink: 0; margin-top: 0.15rem;
+}
+
+.contact-pill-box { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.contact-pill {
+    display: flex; align-items: flex-start; gap: 0.85rem;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 0.85rem;
+}
+
+.contact-pill svg {
+    width: 20px; height: 20px; color: var(--primary); flex-shrink: 0; margin-top: 0.15rem;
+}
+
+.contact-pill small {
+    display: block; font-size: 0.7rem; color: var(--slate-500); text-transform: uppercase; font-weight: 700;
+}
+
+.email-link { font-weight: 700; color: var(--primary-dark); font-size: 0.975rem; word-break: break-all; }
+
+/* Multi-step Form Wizard */
+.form-wrapper-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--slate-200);
+    padding: 2.5rem;
+}
+
+@media (max-width: 640px) {
+    .form-wrapper-card { padding: 1.25rem 1rem; border-radius: var(--radius-md); }
+}
+
+.form-card-header {
+    text-align: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--slate-200);
+}
+
+.form-header-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    color: var(--primary-dark); background: var(--primary-light);
+    padding: 0.25rem 0.75rem; border-radius: var(--radius-full); margin-bottom: 0.4rem;
+}
+
+.form-main-title { font-size: 1.65rem; margin-bottom: 0.4rem; }
+
+@media (max-width: 640px) { .form-main-title { font-size: 1.3rem; } }
+
+.form-sub-title { color: var(--slate-600); font-size: 0.9rem; }
+
+/* Stepper - Mobile Touch Scrollable */
+.wizard-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    z-index: 2;
+    cursor: pointer;
+    min-width: 75px;
+    flex-shrink: 0;
+}
+
+.step-number {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--slate-100);
+    border: 2px solid var(--slate-300);
+    color: var(--slate-600);
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.step-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--slate-500);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: var(--slate-200);
+    margin: 0 0.25rem;
+    margin-bottom: 1.25rem;
+    min-width: 20px;
+    transition: var(--transition);
+}
+
+.step-item.active .step-number {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.step-item.active .step-label { color: var(--primary-dark); font-weight: 700; }
+.step-item.completed .step-number { background: var(--primary-dark); border-color: var(--primary-dark); color: #ffffff; }
+.step-line.active { background: var(--primary); }
+
+/* Mobile Step Counter Header */
+.mobile-step-indicator {
+    display: none;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .mobile-step-indicator { display: block; }
+}
+
+/* Step Content Panels */
+.form-step-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+.form-step-content.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-heading {
+    font-size: 1.25rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    padding-bottom: 0.6rem; margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--primary-light);
+    color: var(--slate-900);
+}
+
+.step-heading svg { color: var(--primary); width: 22px; height: 22px; }
+
+.step-intro-text { color: var(--slate-600); font-size: 0.9rem; }
+
+/* Form Controls */
+.form-group { margin-bottom: 1.25rem; }
+
+.form-label {
+    display: block; font-weight: 600; font-size: 0.9rem; color: var(--slate-800); margin-bottom: 0.35rem;
+}
+
+.form-label.required::after { content: " *"; color: var(--red-600); }
+
+.form-hint { font-size: 0.825rem; color: var(--slate-500); margin-bottom: 0.4rem; }
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.95rem;
+    font-family: var(--font-main);
+    color: var(--slate-900);
+    background-color: var(--slate-50);
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    appearance: none;
+}
+
+.form-control:focus {
+    outline: none; background-color: #ffffff;
+    border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.form-textarea-sm { height: 70px; resize: vertical; }
+.form-textarea-md { height: 100px; resize: vertical; }
+.form-textarea-lg { height: 150px; resize: vertical; }
+
+/* Radio Cards - Mobile Stacked */
+.radio-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+@media (max-width: 640px) {
+    .radio-card-grid { grid-template-columns: 1fr; }
+}
+
+.radio-card { cursor: pointer; display: block; }
+.radio-card input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.radio-card-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    background: var(--slate-50);
+    transition: var(--transition);
+}
+
+.radio-card input:checked + .radio-card-content {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.radio-icon { width: 24px; height: 24px; color: var(--slate-500); flex-shrink: 0; margin-top: 0.1rem; }
+.radio-card input:checked + .radio-card-content .radio-icon { color: var(--primary-dark); }
+
+.radio-title { display: block; font-weight: 700; font-size: 0.95rem; color: var(--slate-900); }
+.radio-desc { font-size: 0.825rem; color: var(--slate-600); margin-top: 0.15rem; }
+
+/* Checkbox Grid - Mobile Touch Ready */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .checkbox-grid { grid-template-columns: 1fr; }
+}
+
+.checkbox-card-full { grid-column: span 2; }
+
+@media (max-width: 768px) { .checkbox-card-full { grid-column: span 1; } }
+
+.checkbox-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.85rem;
+    background: var(--slate-50);
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+    min-height: 48px;
+}
+
+.checkbox-card input { position: absolute; opacity: 0; cursor: pointer; }
+
+.checkmark {
+    width: 22px; height: 22px;
+    background-color: #ffffff;
+    border: 2px solid var(--slate-300);
+    border-radius: 4px;
+    margin-right: 0.75rem;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.checkbox-card input:checked ~ .checkmark { background-color: var(--primary); border-color: var(--primary); }
+
+.checkmark::after {
+    content: ""; position: absolute; display: none;
+    left: 7px; top: 3px; width: 4px; height: 9px;
+    border: solid white; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-card input:checked ~ .checkmark::after { display: block; }
+.checkbox-text { font-size: 0.875rem; color: var(--slate-800); line-height: 1.35; }
+.checkbox-card input:checked ~ .checkbox-text { font-weight: 600; color: var(--slate-900); }
+
+/* Anonymous Switch Toggle */
+.anonymous-toggle-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--slate-100);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.toggle-info { display: flex; align-items: center; gap: 0.75rem; }
+.toggle-icon { width: 28px; height: 28px; color: var(--slate-600); flex-shrink: 0; }
+.toggle-info strong { display: block; color: var(--slate-900); font-size: 0.95rem; }
+.toggle-info p { font-size: 0.8rem; color: var(--slate-600); }
+
+/* Switch */
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--slate-300); transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--primary); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* Affirmation Box */
+.affirmation-box {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    background: #EFF6FF; border: 1px solid #BFDBFE;
+    border-radius: var(--radius-md); padding: 0.85rem 1rem;
+    font-size: 0.85rem; color: #1E40AF;
+}
+
+.affirm-icon { width: 18px; height: 18px; color: #2563EB; flex-shrink: 0; margin-top: 0.15rem; }
+
+/* File Dropzone */
+.dropzone {
+    border: 2px dashed var(--slate-300);
+    border-radius: var(--radius-md);
+    background: var(--slate-50);
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: var(--primary-light); }
+.dropzone-icon { width: 36px; height: 36px; color: var(--primary); margin-bottom: 0.5rem; }
+.dropzone-text strong { display: block; font-size: 0.95rem; color: var(--slate-800); }
+.dropzone-text small { display: block; margin-top: 0.25rem; font-size: 0.775rem; color: var(--slate-500); }
+
+.file-list-preview { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.file-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.5rem 0.85rem; background: #ffffff;
+    border: 1px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 0.85rem;
+}
+
+.file-item-name { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--slate-800); word-break: break-all; }
+.file-item-remove { background: none; border: none; color: var(--slate-400); cursor: pointer; font-size: 1.2rem; }
+
+/* Signature Canvas & Typed */
+.signature-section-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 1.25rem;
+}
+
+.canvas-container {
+    position: relative; background: #ffffff;
+    border: 1px solid var(--slate-300); border-radius: var(--radius-sm);
+    touch-action: none; /* Prevents mobile scroll while drawing signature */
+}
+
+#sigCanvas { width: 100%; height: 140px; cursor: crosshair; display: block; touch-action: none; }
+.clear-canvas-btn { position: absolute; top: 8px; right: 8px; z-index: 5; }
+
+.sig-font-input { font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.5rem; }
+
+.declaration-checkbox-box {
+    background: #ffffff; padding: 0.85rem;
+    border-radius: var(--radius-md); border: 1px solid var(--slate-200);
+}
+
+/* Summary Review Card */
+.summary-review-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 1.25rem;
+}
+
+.review-section-title {
+    font-size: 0.95rem; font-weight: 700; color: var(--primary-dark);
+    margin-bottom: 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px stroke var(--slate-200);
+}
+
+.review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 0.85rem; }
+
+@media (max-width: 640px) { .review-grid { grid-template-columns: 1fr; } }
+
+.review-item { font-size: 0.85rem; }
+.review-item label { display: block; font-weight: 600; color: var(--slate-500); font-size: 0.725rem; text-transform: uppercase; }
+.review-item value { display: block; color: var(--slate-900); font-weight: 500; }
+
+/* Tracker Section */
+.tracker-card {
+    background: #ffffff; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); border: 1px solid var(--slate-200);
+    padding: 2rem; max-width: 900px; margin: 0 auto;
+}
+
+@media (max-width: 640px) { .tracker-card { padding: 1.25rem; } }
+
+.search-input-group {
+    position: relative; display: flex; align-items: center; gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .search-input-group { flex-direction: column; }
+    .search-input-group .btn { width: 100%; }
+}
+
+.search-icon { position: absolute; left: 1rem; color: var(--slate-400); width: 20px; height: 20px; }
+
+@media (max-width: 640px) { .search-icon { top: 14px; } }
+
+.search-input { padding-left: 2.75rem; height: 48px; font-size: 0.975rem; }
+
+.tracker-demo-chips {
+    display: flex; align-items: center; gap: 0.5rem; margin-top: 0.85rem;
+    font-size: 0.8rem; color: var(--slate-500); flex-wrap: wrap;
+}
+
+.chip-btn {
+    background: var(--slate-100); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-full); padding: 0.2rem 0.6rem;
+    font-size: 0.775rem; color: var(--slate-700); cursor: pointer; transition: var(--transition);
+}
+
+.chip-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+
+/* Timeline */
+.case-detail-box {
+    background: var(--slate-50); border-radius: var(--radius-md);
+    border: 1px solid var(--slate-200); padding: 1.25rem;
+}
+
+.case-header-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--slate-200); flex-wrap: wrap; gap: 0.5rem;
+}
+
+.case-ref-title { font-size: 1.15rem; font-weight: 700; }
+
+.timeline { position: relative; padding-left: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.timeline::before { content: ''; position: absolute; left: 9px; top: 5px; bottom: 5px; width: 2px; background: var(--slate-200); }
+
+.timeline-step { position: relative; }
+
+.timeline-dot {
+    position: absolute; left: -1.75rem; top: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #ffffff; border: 2px solid var(--slate-300);
+    display: flex; align-items: center; justify-content: center;
+}
+
+.timeline-step.completed .timeline-dot { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+.timeline-step.current .timeline-dot { background: var(--gold-600); border-color: var(--gold-600); color: #ffffff; }
+
+.timeline-title { font-size: 0.95rem; font-weight: 700; color: var(--slate-900); }
+.timeline-date { font-size: 0.75rem; color: var(--slate-500); }
+.timeline-desc { font-size: 0.825rem; color: var(--slate-600); margin-top: 0.15rem; }
+
+/* Reference Doc Cards */
+.doc-card { display: flex; flex-direction: column; height: 100%; }
+.doc-icon { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--primary-light); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+.doc-title { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.doc-desc { font-size: 0.85rem; color: var(--slate-600); flex: 1; margin-bottom: 1rem; }
+.doc-link { font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.3rem; }
+
+/* Modal */
+.modal-backdrop {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(6px);
+    z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+
+.modal-card {
+    background: #ffffff; border-radius: var(--radius-lg);
+    max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;
+    box-shadow: var(--shadow-lg); animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border-bottom: 1px solid var(--slate-200); }
+.modal-badge-success { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: #065F46; }
+.icon-success { color: var(--primary); }
+.modal-close { background: none; border: none; font-size: 1.5rem; color: var(--slate-400); cursor: pointer; }
+.modal-body { padding: 1.25rem; }
+.modal-footer { padding: 1rem 1.25rem; background: var(--slate-50); border-top: 1px solid var(--slate-200); display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+/* Toast */
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 2000; display: flex; flex-direction: column; gap: 0.5rem; max-width: 90vw; }
+.toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; background: var(--slate-900); color: #ffffff; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); font-size: 0.85rem; }
+
+/* Footer */
+.footer { background: var(--slate-900); color: var(--slate-400); padding: 3rem 0 1.5rem 0; }
+.footer .brand-title { color: #ffffff; }
+.footer .brand-subtitle { color: var(--slate-400); }
+.footer-about { font-size: 0.85rem; margin-top: 0.85rem; color: var(--slate-400); }
+.footer-heading { color: #ffffff; font-size: 0.95rem; margin-bottom: 1rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; }
+.footer-links a { color: var(--slate-400); }
+.footer-links a:hover { color: var(--primary); }
+.footer-address { font-style: normal; font-size: 0.85rem; line-height: 1.6; }
+.footer-address a { color: var(--primary); font-weight: 600; }
+.footer-bottom { border-top: 1px solid var(--slate-800); margin-top: 2.5rem; padding-top: 1.25rem; text-align: center; font-size: 0.8rem; color: var(--slate-500); }
+
+/* Print Styles */
+@media print {
+    .navbar, .hero-section, .guidelines-section, .tracking-section, .references-section, .footer, .wizard-actions, .nav-actions, .wizard-stepper, .mobile-step-indicator { display: none !important; }
+    body { background: #ffffff !important; color: #000000 !important; }
+    .form-wrapper-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    .form-step-content { display: block !important; }
+    .btn { display: none !important; }
+}
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo" style="display: flex; align-items: center; text-decoration: none;">
+                <svg viewBox="0 0 340 85" style="height: 44px; width: auto; display: block;" aria-label="ACSC Australian Cyber Security Centre">
+                    <!-- /ACSC Vector Mark (Image 2) -->
+                    <g fill="none" stroke="#0F1E36" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="72" x2="34" y2="16" />
+                        <path d="M 23 50 H 46 L 54 72" />
+                        <path d="M 90 28 C 66 20 62 68 90 60" />
+                        <path d="M 124 28 C 102 20 104 42 118 46 C 134 50 134 70 110 66" />
+                        <path d="M 158 28 C 134 20 130 68 158 60" />
+                    </g>
+                    <!-- Divider line -->
+                    <line x1="178" y1="18" x2="178" y2="68" stroke="#CBD5E1" stroke-width="2" />
+                    <!-- Right text -->
+                    <text x="194" y="32" fill="#0F1E36" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="400">Australian</text>
+                    <text x="194" y="51" fill="#0F1E36" font-family="'Plus Jakarta Sans', sans-serif" font-size="17" font-weight="800">Cyber Security</text>
+                    <text x="194" y="69" fill="#0F1E36" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="400">Centre</text>
+                </svg>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#overview" class="nav-link">Overview & Guidelines</a>
+                <a href="#submission-form" class="nav-link active">File Submission</a>
+                <a href="#track-case" class="nav-link">Track Case Status</a>
+                <a href="#reference-docs" class="nav-link">Reference Policy</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline btn-sm" id="trackQuickBtn">
+                    <i data-lucide="search"></i> Track
+                </button>
+                <a href="#submission-form" class="btn btn-primary btn-sm">
+                    <i data-lucide="file-plus"></i> File Form
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg-wrapper">
+            <img src="assets/csc_hero_bg.jpg" alt="Sustainable Architecture" class="hero-bg-img" onerror="this.style.display='none'">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>Official CSC Annex 1 Submission Mechanism</span>
+            </div>
+            <h1 class="hero-title">
+                CSC Grievance & Complaint <span class="text-highlight">Submission Portal</span>
+            </h1>
+            <p class="hero-description">
+                Promoting transparency, accountability, and environmental integrity across concrete manufacturing, supply chains, and certification standards globally.
+            </p>
+
+            <div class="hero-stats-grid">
+                <div class="stat-card">
+                    <i data-lucide="shield-check" class="stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">Australian HQ</span>
+                        <span class="stat-label">Official Review Board</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="lock" class="stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">Confidential</span>
+                        <span class="stat-label">Secure Options</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="clock" class="stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-value">14 Days</span>
+                        <span class="stat-label">Initial Assessment Response</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-cta-group">
+                <a href="#submission-form" class="btn btn-primary btn-lg">
+                    <i data-lucide="file-text"></i> Start Submission (Annex 1 Form)
+                </a>
+                <button class="btn btn-glass btn-lg" id="btnDownloadBlankPDF">
+                    <i data-lucide="download"></i> Download Blank Printable Form
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview & Guidelines Section -->
+    <section class="section guidelines-section" id="overview">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Filing Information & Requirements</span>
+                <h2 class="section-title">Supporting Materials & Submission Notes</h2>
+                <p class="section-lead">
+                    Before submitting your grievance or complaint, please review the required supporting evidence and submission guidelines established by the Concrete Sustainability Council.
+                </p>
+            </div>
+
+            <div class="grid-2-col gap-lg">
+                <!-- Supporting Evidence Checklist -->
+                <div class="card card-hover feature-card">
+                    <div class="card-icon-box bg-emerald-light">
+                        <i data-lucide="folder-check" class="icon-emerald"></i>
+                    </div>
+                    <h3 class="card-title">1. Supporting Materials</h3>
+                    <p class="card-text">
+                        Please gather and include any objective evidence that can substantiate your claims, such as:
+                    </p>
+                    <ul class="checklist">
+                        <li>
+                            <i data-lucide="check-circle-2" class="check-icon"></i>
+                            <div>
+                                <strong>Witness Accounts:</strong>
+                                <span>Signed statements, interview logs, or testimonies from eyewitnesses.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" class="check-icon"></i>
+                            <div>
+                                <strong>Relevant Documents or Publications:</strong>
+                                <span>Official audits, policy manuals, technical specifications, or published reports.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" class="check-icon"></i>
+                            <div>
+                                <strong>Photographs or Media:</strong>
+                                <span>Time-stamped photos, site videos, geotagged imagery, or digital assets.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" class="check-icon"></i>
+                            <div>
+                                <strong>Reports or Correspondence:</strong>
+                                <span>Email chains, formal letters, inspection notices, or meeting minutes.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Important Notes & Contact Details -->
+                <div class="card card-hover feature-card">
+                    <div class="card-icon-box bg-gold-light">
+                        <i data-lucide="alert-triangle" class="icon-gold"></i>
+                    </div>
+                    <h3 class="card-title">2. Important Submission Notes</h3>
+                    <div class="important-box mb-md">
+                        <div class="note-item mb-sm">
+                            <i data-lucide="copy" class="note-icon"></i>
+                            <div>
+                                <strong>Submit Copies Only:</strong> Do not send original documents. Keep all originals in your possession for safeguard.
+                            </div>
+                        </div>
+                        <div class="note-item">
+                            <i data-lucide="eye-off" class="note-icon"></i>
+                            <div>
+                                <strong>Non-Confidential Versions Preferred:</strong> Include sanitized versions wherever possible to assist CSC in processing the complaint effectively with third parties.
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="subcard-title mb-xs">Direct Contact Details</h4>
+                    <div class="contact-pill-box">
+                        <div class="contact-pill">
+                            <i data-lucide="map-pin"></i>
+                            <div>
+                                <small>Postal Address</small>
+                                <strong>Concrete Sustainability Council (CSC)<br>Level 10, 100 Miller Street, North Sydney NSW 2060, Australia</strong>
+                            </div>
+                        </div>
+                        <div class="contact-pill">
+                            <i data-lucide="mail"></i>
+                            <div>
+                                <small>Official Email Address</small>
+                                <a href="mailto:grievance@csc.eco" class="email-link">grievance@csc.eco</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multi-Step Interactive Form Section -->
+    <section class="section form-section" id="submission-form">
+        <div class="container">
+            <div class="form-wrapper-card">
+                <!-- Form Header -->
+                <div class="form-card-header">
+                    <div class="form-header-badge">Annex 1 – Official Form</div>
+                    <h2 class="form-main-title">Grievance & Complaint Submission Form</h2>
+                    <p class="form-sub-title">All grievances will be handled according to CSC's official Grievance and Complaint Management Process.</p>
+                </div>
+
+                <!-- Mobile Active Step Banner -->
+                <div class="mobile-step-indicator" id="mobileStepBanner">
+                    Step 1 of 5: Nature & Area of Concern
+                </div>
+
+                <!-- Form Progress Tracker Steps -->
+                <div class="wizard-stepper">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Nature & Area</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Complainant Info</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Respondent Details</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Summary & Evidence</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Review & Submit</div>
+                    </div>
+                </div>
+
+                <form id="cscGrievanceForm" class="csc-form">
+                    <!-- STEP 1: NATURE & AREA OF CONCERN -->
+                    <div class="form-step-content active" data-step-content="1">
+                        <h3 class="step-heading">
+                            <i data-lucide="tag"></i> Section 2. Submission Nature & Area of Concern
+                        </h3>
+
+                        <!-- Submission Nature Radio -->
+                        <div class="form-group mb-lg">
+                            <label class="form-label required">Select Nature of Submission (Please tick one):</label>
+                            <div class="radio-card-grid">
+                                <label class="radio-card">
+                                    <input type="radio" name="submission_nature" value="Grievance" checked>
+                                    <div class="radio-card-content">
+                                        <i data-lucide="alert-circle" class="radio-icon"></i>
+                                        <div class="radio-info">
+                                            <span class="radio-title">Grievance</span>
+                                            <span class="radio-desc">A formal statement of dissatisfaction regarding CSC decisions, policies, or systemic processes.</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="submission_nature" value="Complaint">
+                                    <div class="radio-card-content">
+                                        <i data-lucide="shield-alert" class="radio-icon"></i>
+                                        <div class="radio-info">
+                                            <span class="radio-title">Complaint</span>
+                                            <span class="radio-desc">A specific allegation concerning misconduct, logo misuse, counterfeit certificates, or auditor breach.</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Area of Concern Checkboxes -->
+                        <div class="form-group">
+                            <div class="flex-between mb-xs">
+                                <label class="form-label required">a) Area of Concern (Please tick all that apply):</label>
+                                <span class="badge badge-info" id="selectedCountBadge">0 selected</span>
+                            </div>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Governance or policy-related issues involving CSC">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Governance or policy-related issues involving CSC</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Behavior or decisions made by CSC governance individuals">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Behavior or decisions made by CSC governance individuals</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Logo misuse or unauthorized claims">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Logo misuse or unauthorized claims</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Unauthorized or counterfeit use of certificate or reference to CSC certification">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Unauthorized or counterfeit use of certificate or reference to CSC certification</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Actions taken by a CSC contractor">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Actions taken by a CSC contractor</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Conduct of a CSC employee">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Conduct of a CSC employee</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Concerns about membership or certification status">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Concerns about membership or certification status</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Questions regarding accreditation of an Auditor, Certification Body, or Specialist">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Questions regarding accreditation of an Auditor, Certification Body, or Specialist</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Conduct of a Member (inside or outside an audit)">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Conduct of a Member (inside or outside an audit)</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Conduct of an Auditor during a CSC audit">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Conduct of an Auditor during a CSC audit</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="CSC's role in Certification Body accreditation">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">CSC's role in Certification Body accreditation</span>
+                                </label>
+
+                                <label class="checkbox-card">
+                                    <input type="checkbox" name="area_of_concern" value="Actions of a Specialist working with a Member or audit team">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Actions of a Specialist working with a Member or audit team</span>
+                                </label>
+
+                                <label class="checkbox-card checkbox-card-full">
+                                    <input type="checkbox" name="area_of_concern" value="Other" id="areaOtherCheckbox">
+                                    <span class="checkmark"></span>
+                                    <span class="checkbox-text">Other (please specify below)</span>
+                                </label>
+                            </div>
+
+                            <div class="form-group mt-sm hidden" id="areaOtherInputGroup">
+                                <input type="text" class="form-control" name="area_other_text" id="areaOtherText" placeholder="Specify other area of concern...">
+                            </div>
+                        </div>
+
+                        <div class="wizard-actions flex-end mt-lg">
+                            <button type="button" class="btn btn-primary btn-next" data-next-step="2">
+                                Next: Complainant Info <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: COMPLAINANT CONTACT DETAILS -->
+                    <div class="form-step-content" data-step-content="2">
+                        <h3 class="step-heading">
+                            <i data-lucide="user"></i> Section 1. Complainant's Contact Details
+                        </h3>
+
+                        <!-- Anonymous Toggle -->
+                        <div class="anonymous-toggle-box mb-lg">
+                            <div class="toggle-info">
+                                <i data-lucide="incognito" class="toggle-icon"></i>
+                                <div>
+                                    <strong>File Anonymously?</strong>
+                                    <p>You can choose to leave your organization and contact details confidential.</p>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="anonymousToggle" name="is_anonymous">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div id="complainantFields">
+                            <div class="grid-2-col gap-md">
+                                <div class="form-group">
+                                    <label class="form-label" for="compOrg">Organization Name (if not anonymous):</label>
+                                    <input type="text" class="form-control" id="compOrg" name="comp_organization" placeholder="e.g. Sustainable Materials Pty Ltd">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label required" for="compPerson">Contact Person:</label>
+                                    <input type="text" class="form-control" id="compPerson" name="comp_person" placeholder="Full name of contact person" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="compPosition">Position / Title:</label>
+                                    <input type="text" class="form-control" id="compPosition" name="comp_position" placeholder="e.g. Compliance Manager">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label required" for="compEmail">Email Address:</label>
+                                    <input type="email" class="form-control" id="compEmail" name="comp_email" placeholder="name@company.com.au" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="compPhone">Phone (with country code):</label>
+                                    <input type="tel" class="form-control" id="compPhone" name="comp_phone" placeholder="+61 2 9123 4567">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="compLocation">Location / Region:</label>
+                                    <input type="text" class="form-control" id="compLocation" name="comp_location" placeholder="e.g. Sydney, Australia">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="compAddress">Full Postal Address:</label>
+                                <textarea class="form-control form-textarea-sm" id="compAddress" name="comp_address" placeholder="Street name, building, postcode, city, state, country..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Organization Representation Affirmation -->
+                        <div class="affirmation-box mb-lg">
+                            <i data-lucide="shield-alert" class="affirm-icon"></i>
+                            <p>
+                                <strong>Authority Affirmation:</strong> If the complainant is representing an organization, the person submitting this form affirms they have the authority to file and manage this complaint on behalf of that organization.
+                            </p>
+                        </div>
+
+                        <div class="wizard-actions flex-between mt-lg">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev-step="1">
+                                <i data-lucide="arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next" data-next-step="3">
+                                Next: Respondent Details <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: WHO IS INVOLVED IN COMPLAINT -->
+                    <div class="form-step-content" data-step-content="3">
+                        <h3 class="step-heading">
+                            <i data-lucide="users"></i> Section 1 (Contd). Who is Involved in the Complaint?
+                        </h3>
+                        <p class="step-intro-text mb-md">
+                            Provide details regarding the organization, individual, auditor, or CSC member against whom the complaint or grievance is directed.
+                        </p>
+
+                        <div class="grid-2-col gap-md">
+                            <div class="form-group">
+                                <label class="form-label" for="respOrg">Organization Name (if applicable):</label>
+                                <input type="text" class="form-control" id="respOrg" name="resp_organization" placeholder="Target organization or audit body name">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="respPerson">Full Name of Individual (to whom complaint is directed):</label>
+                                <input type="text" class="form-control" id="respPerson" name="resp_person" placeholder="Individual name or 'N/A'" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="respPosition">Position / Title:</label>
+                                <input type="text" class="form-control" id="respPosition" name="resp_position" placeholder="e.g. Lead Auditor / Regional Representative">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="respLocation">Location / Region:</label>
+                                <input type="text" class="form-control" id="respLocation" name="resp_location" placeholder="e.g. Melbourne, Australia">
+                            </div>
+
+                            <div class="form-group col-span-2">
+                                <label class="form-label" for="cscMemberInvolved">CSC Member / Stakeholder Involved (if applicable):</label>
+                                <input type="text" class="form-control" id="cscMemberInvolved" name="csc_member_involved" placeholder="Name of CSC member, System User, or Specialist involved">
+                            </div>
+
+                            <div class="form-group col-span-2">
+                                <label class="form-label" for="respAddress">Address (if known):</label>
+                                <textarea class="form-control form-textarea-sm" id="respAddress" name="resp_address" placeholder="Address of respondent..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Informal Resolution Attempts -->
+                        <div class="form-group mt-md">
+                            <label class="form-label" for="informalAttempts">b) Informal Resolution Attempts:</label>
+                            <p class="form-hint">Describe any prior efforts made to resolve the issue informally (e.g. previous communications, internal appeals, or mediation):</p>
+                            <textarea class="form-control form-textarea-md" id="informalAttempts" name="informal_attempts" placeholder="Detail any prior correspondence or discussions held to resolve this matter..."></textarea>
+                        </div>
+
+                        <div class="wizard-actions flex-between mt-lg">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev-step="2">
+                                <i data-lucide="arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next" data-next-step="4">
+                                Next: Summary & Evidence <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: COMPLAINT SUMMARY, DESIRED OUTCOME & FILES -->
+                    <div class="form-step-content" data-step-content="4">
+                        <h3 class="step-heading">
+                            <i data-lucide="file-text"></i> Section 2 (Contd). Desired Outcome, Summary & Documents
+                        </h3>
+
+                        <!-- Desired Outcome -->
+                        <div class="form-group mb-lg">
+                            <label class="form-label required" for="desiredOutcome">c) Desired Outcome:</label>
+                            <p class="form-hint">What action or resolution are you requesting from the Concrete Sustainability Council?</p>
+                            <textarea class="form-control form-textarea-md" id="desiredOutcome" name="desired_outcome" placeholder="e.g. Re-audit of facility, certificate revocation, policy clarification, corrective action request..." required></textarea>
+                        </div>
+
+                        <!-- Complaint Summary -->
+                        <div class="form-group mb-lg">
+                            <label class="form-label required" for="complaintSummary">d) Complaint Summary:</label>
+                            <p class="form-hint">Provide a detailed account of the complaint or grievance. Specify dates, incidents, locations, and specific CSC standards affected.</p>
+                            <textarea class="form-control form-textarea-lg" id="complaintSummary" name="complaint_summary" placeholder="Provide complete facts, chronological timeline, and detailed narrative..." required></textarea>
+                        </div>
+
+                        <!-- Drag & Drop File Upload -->
+                        <div class="form-group mb-md">
+                            <label class="form-label">Attach Supporting Evidence / Documents:</label>
+                            <div class="dropzone" id="fileDropzone">
+                                <i data-lucide="upload-cloud" class="dropzone-icon"></i>
+                                <div class="dropzone-text">
+                                    <strong>Drag & drop files here or <span class="text-primary">browse files</span></strong>
+                                    <small>Accepted formats: PDF, DOCX, JPG, PNG, MP4, ZIP (Max 25MB total). Copies only, non-confidential preferred.</small>
+                                </div>
+                                <input type="file" id="fileInput" multiple hidden accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip,.mp4">
+                            </div>
+                            <div class="file-list-preview mt-xs" id="fileListPreview"></div>
+                        </div>
+
+                        <div class="wizard-actions flex-between mt-lg">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev-step="3">
+                                <i data-lucide="arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary btn-next" data-next-step="5">
+                                Next: Review & Sign <i data-lucide="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: REVIEW, SIGNATURE & SUBMIT -->
+                    <div class="form-step-content" data-step-content="5">
+                        <h3 class="step-heading">
+                            <i data-lucide="check-square"></i> Section 3. Final Review & Digital Signature
+                        </h3>
+                        <p class="step-intro-text mb-md">
+                            Please review your submission summary below and provide your signature before submitting.
+                        </p>
+
+                        <!-- Summary Review Box -->
+                        <div class="summary-review-card mb-lg" id="summaryReviewCard">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+
+                        <!-- Signature Section -->
+                        <div class="signature-section-card mb-lg">
+                            <h4 class="subcard-title mb-sm">Declaration & Digital Signature</h4>
+                            <div class="grid-3-col gap-md mb-md">
+                                <div class="form-group">
+                                    <label class="form-label required" for="sigFullName">Full Name:</label>
+                                    <input type="text" class="form-control" id="sigFullName" name="sig_fullname" placeholder="Full name of submitter" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required" for="sigDate">Date:</label>
+                                    <input type="date" class="form-control" id="sigDate" name="sig_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required" for="sigType">Signature Mode:</label>
+                                    <select class="form-control" id="sigType" name="sig_type">
+                                        <option value="draw">Draw Signature</option>
+                                        <option value="typed">Typed Electronic Signature</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Draw Signature Canvas -->
+                            <div class="sig-pad-wrapper" id="sigDrawWrapper">
+                                <label class="form-label">Draw Signature Below:</label>
+                                <div class="canvas-container">
+                                    <canvas id="sigCanvas" width="600" height="140"></canvas>
+                                    <button type="button" class="btn btn-xs btn-outline clear-canvas-btn" id="clearCanvasBtn">
+                                        <i data-lucide="rotate-ccw"></i> Clear
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Typed Signature Input -->
+                            <div class="form-group hidden" id="sigTypedWrapper">
+                                <label class="form-label required" for="sigTypedInput">Type Full Name as Electronic Signature:</label>
+                                <input type="text" class="form-control sig-font-input" id="sigTypedInput" placeholder="Type name here...">
+                            </div>
+                        </div>
+
+                        <div class="declaration-checkbox-box mb-lg">
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="declarationConfirm" required>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    I hereby confirm that the information provided in this submission is accurate to the best of my knowledge and complies with the Concrete Sustainability Council (CSC) Grievance & Complaint Policy.
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="wizard-actions flex-between mt-lg">
+                            <button type="button" class="btn btn-outline btn-prev" data-prev-step="4">
+                                <i data-lucide="arrow-left"></i> Previous
+                            </button>
+                            <button type="submit" class="btn btn-emerald btn-lg" id="submitFormBtn">
+                                <i data-lucide="send"></i> Submit Official Form (Annex 1)
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track Case Status Section -->
+    <section class="section tracking-section bg-slate-light" id="track-case">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Case Lookup Portal</span>
+                <h2 class="section-title">Track Complaint / Grievance Status</h2>
+                <p class="section-lead">
+                    Enter your unique CSC Ticket Reference ID (e.g., <code>CSC-2026-89412</code>) to view current assessment progress, assigned reviewer, and formal resolution updates.
+                </p>
+            </div>
+
+            <div class="tracker-card">
+                <div class="tracker-search-bar">
+                    <div class="search-input-group">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="trackInput" class="form-control search-input" placeholder="Enter Ticket Reference ID (e.g. CSC-2026-1042)..." value="CSC-2026-1042">
+                        <button class="btn btn-primary" id="trackSearchBtn">
+                            <i data-lucide="corner-down-left"></i> Check Status
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tracker-demo-chips">
+                    <span>Try sample IDs:</span>
+                    <button type="button" class="chip-btn" data-sample="CSC-2026-1042">CSC-2026-1042 (In Progress)</button>
+                    <button type="button" class="chip-btn" data-sample="CSC-2026-3190">CSC-2026-3190 (Resolved)</button>
+                    <button type="button" class="chip-btn" data-sample="CSC-2026-7811">CSC-2026-7811 (Under Review)</button>
+                </div>
+
+                <!-- Tracking Results Output -->
+                <div class="tracker-results mt-lg" id="trackerResultArea"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reference Documents Section -->
+    <section class="section references-section" id="reference-docs">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Regulatory Framework & Policy</span>
+                <h2 class="section-title">Reference Documents & Standards</h2>
+                <p class="section-lead">
+                    The CSC Grievance & Complaint Mechanism operates in alignment with leading international sustainability frameworks and partner standards.
+                </p>
+            </div>
+
+            <div class="grid-4-col gap-md">
+                <div class="card doc-card">
+                    <div class="doc-icon"><i data-lucide="file-check-2"></i></div>
+                    <h4 class="doc-title">Aluminium Stewardship Initiative (ASI)</h4>
+                    <p class="doc-desc">ASI Complaints Mechanism and policy procedures for certification integrity.</p>
+                    <a href="https://aluminium-stewardship.org/complaints-mechanism" target="_blank" rel="noopener" class="doc-link">
+                        View ASI Policy <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="doc-icon"><i data-lucide="droplet"></i></div>
+                    <h4 class="doc-title">Alliance for Water Stewardship (AWS)</h4>
+                    <p class="doc-desc">AWS comments, complaints, and appeals framework for environmental stewardship.</p>
+                    <a href="https://a4ws.org/resource/aws-comments-complaints-and-appeals-procedure/" target="_blank" rel="noopener" class="doc-link">
+                        View AWS Procedure <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="doc-icon"><i data-lucide="tree-deciduous"></i></div>
+                    <h4 class="doc-title">Rainforest Alliance</h4>
+                    <p class="doc-desc">Guidance on e-grievance mechanism and multi-stakeholder dispute resolution.</p>
+                    <a href="https://www.rainforest-alliance.org/resource-item/guidance-e-grievance-mechanism/" target="_blank" rel="noopener" class="doc-link">
+                        View Guidance <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="doc-icon"><i data-lucide="scale"></i></div>
+                    <h4 class="doc-title">CSC Official Policy</h4>
+                    <p class="doc-desc">Concrete Sustainability Council Grievance & Complaints Policy & Governance Annex.</p>
+                    <a href="https://static1.squarespace.com/static/5ff5d85f409193661a071749/t/66de96a8a21a1e276c815c95/1725863594709/Grievance+%26+Complaints+Policy.pdf" target="_blank" rel="noopener" class="doc-link">
+                        Download PDF Policy <i data-lucide="download"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container footer-container">
+            <div class="grid-4-col gap-lg footer-grid">
+                <div class="footer-col col-span-2">
+                    <div class="brand-logo mb-md">
+                        <svg viewBox="0 0 340 85" style="height: 42px; width: auto; display: block;" aria-label="ACSC Australian Cyber Security Centre">
+                            <g fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="72" x2="34" y2="16" />
+                                <path d="M 23 50 H 46 L 54 72" />
+                                <path d="M 90 28 C 66 20 62 68 90 60" />
+                                <path d="M 124 28 C 102 20 104 42 118 46 C 134 50 134 70 110 66" />
+                                <path d="M 158 28 C 134 20 130 68 158 60" />
+                            </g>
+                            <line x1="178" y1="18" x2="178" y2="68" stroke="#475569" stroke-width="2" />
+                            <text x="194" y="32" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="400">Australian</text>
+                            <text x="194" y="51" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="17" font-weight="800">Cyber Security</text>
+                            <text x="194" y="69" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="400">Centre</text>
+                        </svg>
+                    </div>
+                    <p class="footer-about">
+                        The Concrete Sustainability Council (CSC) is a global organization providing a certification system for responsibly sourced concrete, cement, and aggregates.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#overview">Supporting Materials</a></li>
+                        <li><a href="#submission-form">Annex 1 Submission Form</a></li>
+                        <li><a href="#track-case">Track Complaint Status</a></li>
+                        <li><a href="#reference-docs">External Policies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Australian Secretariat</h4>
+                    <address class="footer-address">
+                        <strong>Concrete Sustainability Council</strong><br>
+                        Level 10, 100 Miller Street<br>
+                        North Sydney NSW 2060, Australia<br><br>
+                        Email: <a href="mailto:grievance@csc.eco">grievance@csc.eco</a>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Concrete Sustainability Council (CSC). All rights reserved. | Annex 1 - Grievance and Complaint Submission Mechanism</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Submission Receipt Modal -->
+    <div class="modal-backdrop hidden" id="receiptModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-badge-success">
+                    <i data-lucide="check-circle" class="icon-success"></i> Submission Received
+                </div>
+                <button type="button" class="modal-close" id="closeReceiptModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalReceiptBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="btnPrintReceipt">
+                    <i data-lucide="printer"></i> Print / Save PDF Receipt
+                </button>
+                <button type="button" class="btn btn-primary" id="btnDoneReceipt">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Embedded Application JavaScript Logic -->
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialize Lucide Icons
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    // State Variables
+    let currentStep = 1;
+    let uploadedFiles = [];
+    let isDrawing = false;
+    let canvas, ctx;
+
+    const stepTitles = [
+        'Nature & Area of Concern',
+        'Complainant Contact Details',
+        'Respondent & Party Details',
+        'Summary & Evidence Documents',
+        'Final Review & Signature'
+    ];
+
+    // Pre-seeded Mock Cases for Tracking
+    const mockCases = {
+        'CSC-2026-1042': {
+            ref: 'CSC-2026-1042',
+            date: '2026-08-01',
+            nature: 'Complaint',
+            area: 'Conduct of an Auditor during a CSC audit',
+            complainant: 'Green Build Engineering Pty Ltd',
+            respondent: 'AusCert Certification Body - Lead Auditor',
+            status: 'In Progress',
+            statusBadgeClass: 'badge-warning',
+            timeline: [
+                { title: 'Form Submitted & Received', date: '2026-08-01 10:15 AM', desc: 'Submission received via CSC Annex 1 online portal.', completed: true },
+                { title: 'Initial Document Verification', date: '2026-08-03 02:30 PM', desc: 'Supporting materials and witness accounts verified by Australian Secretariat.', completed: true },
+                { title: 'Governance Assessment', date: '2026-08-08 11:00 AM', desc: 'Assigned to CSC Grievance & Complaint Review Committee.', current: true },
+                { title: 'Formal Investigation', date: 'Pending', desc: 'Auditor interview and site log review scheduled.', completed: false },
+                { title: 'Final Resolution & Report', date: 'Pending', desc: 'Official outcome report will be issued to complainant.', completed: false }
+            ]
+        },
+        'CSC-2026-3190': {
+            ref: 'CSC-2026-3190',
+            date: '2026-07-15',
+            nature: 'Grievance',
+            area: 'Governance or policy-related issues involving CSC',
+            complainant: 'Australian Eco Concrete Association',
+            respondent: 'CSC Technical Advisory Committee',
+            status: 'Resolved',
+            statusBadgeClass: 'badge-success',
+            timeline: [
+                { title: 'Form Submitted & Received', date: '2026-07-15 09:00 AM', desc: 'Policy clarification request filed.', completed: true },
+                { title: 'Initial Document Verification', date: '2026-07-16 11:00 AM', desc: 'Reviewed by Secretariat.', completed: true },
+                { title: 'Governance Assessment', date: '2026-07-20 03:00 PM', desc: 'Policy amendment drafted.', completed: true },
+                { title: 'Formal Decision Reached', date: '2026-07-28 04:30 PM', desc: 'Revised guidance document published.', completed: true },
+                { title: 'Final Case Resolution', date: '2026-07-30 10:00 AM', desc: 'Case closed with mutual agreement.', completed: true }
+            ]
+        },
+        'CSC-2026-7811': {
+            ref: 'CSC-2026-7811',
+            date: '2026-08-14',
+            nature: 'Complaint',
+            area: 'Unauthorized or counterfeit use of certificate',
+            complainant: 'Anonymous',
+            respondent: 'Regional Supply Depot X',
+            status: 'Under Initial Review',
+            statusBadgeClass: 'badge-info',
+            timeline: [
+                { title: 'Form Submitted & Received', date: '2026-08-14 05:45 PM', desc: 'Anonymous complaint received regarding fake logo usage.', completed: true },
+                { title: 'Initial Document Verification', date: '2026-08-16 09:15 AM', desc: 'Evidence photos being examined.', current: true },
+                { title: 'Governance Assessment', date: 'Pending', desc: 'Awaiting preliminary findings.', completed: false },
+                { title: 'Legal & Enforcement Review', date: 'Pending', desc: 'Certificate database verification.', completed: false }
+            ]
+        }
+    };
+
+    const getStoredCases = () => {
+        try {
+            return JSON.parse(localStorage.getItem('csc_submitted_cases')) || {};
+        } catch (e) {
+            return {};
+        }
+    };
+
+    const saveCaseToStorage = (caseData) => {
+        const stored = getStoredCases();
+        stored[caseData.ref] = caseData;
+        localStorage.setItem('csc_submitted_cases', JSON.stringify(stored));
+    };
+
+    // Wizard Stepper Updates
+    const wizardForm = document.getElementById('cscGrievanceForm');
+    const stepItems = document.querySelectorAll('.wizard-stepper .step-item');
+    const stepLines = document.querySelectorAll('.wizard-stepper .step-line');
+    const stepContents = document.querySelectorAll('.form-step-content');
+    const mobileStepBanner = document.getElementById('mobileStepBanner');
+
+    const updateStepperUI = (targetStep) => {
+        stepItems.forEach(item => {
+            const stepNum = parseInt(item.getAttribute('data-step'));
+            item.classList.remove('active', 'completed');
+            if (stepNum === targetStep) {
+                item.classList.add('active');
+            } else if (stepNum < targetStep) {
+                item.classList.add('completed');
+            }
+        });
+
+        stepLines.forEach((line, index) => {
+            if (index < targetStep - 1) {
+                line.classList.add('active');
+            } else {
+                line.classList.remove('active');
+            }
+        });
+
+        stepContents.forEach(content => {
+            content.classList.remove('active');
+            if (parseInt(content.getAttribute('data-step-content')) === targetStep) {
+                content.classList.add('active');
+            }
+        });
+
+        currentStep = targetStep;
+
+        if (mobileStepBanner) {
+            mobileStepBanner.textContent = `Step ${targetStep} of 5: ${stepTitles[targetStep - 1]}`;
+        }
+
+        if (targetStep === 5) {
+            buildSummaryReview();
+        }
+
+        document.getElementById('submission-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // Handle Next Buttons
+    document.querySelectorAll('.btn-next').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const nextStep = parseInt(btn.getAttribute('data-next-step'));
+            if (validateStep(currentStep)) {
+                updateStepperUI(nextStep);
+            }
+        });
+    });
+
+    // Handle Previous Buttons
+    document.querySelectorAll('.btn-prev').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const prevStep = parseInt(btn.getAttribute('data-prev-step'));
+            updateStepperUI(prevStep);
+        });
+    });
+
+    stepItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const stepNum = parseInt(item.getAttribute('data-step'));
+            if (stepNum < currentStep || validateStep(currentStep)) {
+                updateStepperUI(stepNum);
+            }
+        });
+    });
+
+    function validateStep(step) {
+        if (step === 1) {
+            const checkboxes = document.querySelectorAll('input[name="area_of_concern"]:checked');
+            if (checkboxes.length === 0) {
+                showToast('Please select at least one Area of Concern.', 'warning');
+                return false;
+            }
+            const otherChecked = document.getElementById('areaOtherCheckbox').checked;
+            if (otherChecked && !document.getElementById('areaOtherText').value.trim()) {
+                showToast('Please specify details for the "Other" area of concern.', 'warning');
+                return false;
+            }
+            return true;
+        }
+
+        if (step === 2) {
+            const isAnon = document.getElementById('anonymousToggle').checked;
+            if (!isAnon) {
+                const person = document.getElementById('compPerson').value.trim();
+                const email = document.getElementById('compEmail').value.trim();
+                if (!person || !email) {
+                    showToast('Please provide Contact Person and Email address.', 'warning');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        if (step === 3) {
+            const respPerson = document.getElementById('respPerson').value.trim();
+            if (!respPerson) {
+                showToast('Please specify the individual or organization to whom complaint is directed.', 'warning');
+                return false;
+            }
+            return true;
+        }
+
+        if (step === 4) {
+            const outcome = document.getElementById('desiredOutcome').value.trim();
+            const summary = document.getElementById('complaintSummary').value.trim();
+            if (!outcome || !summary) {
+                showToast('Please complete both Desired Outcome and Complaint Summary fields.', 'warning');
+                return false;
+            }
+            return true;
+        }
+
+        return true;
+    }
+
+    // Area of Concern Counter
+    const areaCheckboxes = document.querySelectorAll('input[name="area_of_concern"]');
+    const selectedCountBadge = document.getElementById('selectedCountBadge');
+    const areaOtherCheckbox = document.getElementById('areaOtherCheckbox');
+    const areaOtherInputGroup = document.getElementById('areaOtherInputGroup');
+
+    areaCheckboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+            const checkedCount = document.querySelectorAll('input[name="area_of_concern"]:checked').length;
+            selectedCountBadge.textContent = `${checkedCount} selected`;
+
+            if (cb.id === 'areaOtherCheckbox') {
+                if (cb.checked) {
+                    areaOtherInputGroup.classList.remove('hidden');
+                } else {
+                    areaOtherInputGroup.classList.add('hidden');
+                }
+            }
+        });
+    });
+
+    // Anonymous Toggle
+    const anonymousToggle = document.getElementById('anonymousToggle');
+    const complainantFields = document.getElementById('complainantFields');
+
+    anonymousToggle.addEventListener('change', () => {
+        if (anonymousToggle.checked) {
+            complainantFields.style.opacity = '0.4';
+            complainantFields.style.pointerEvents = 'none';
+            showToast('Anonymous mode active. Complainant contact info will be kept private.', 'info');
+        } else {
+            complainantFields.style.opacity = '1';
+            complainantFields.style.pointerEvents = 'auto';
+        }
+    });
+
+    // File Dropzone
+    const dropzone = document.getElementById('fileDropzone');
+    const fileInput = document.getElementById('fileInput');
+    const fileListPreview = document.getElementById('fileListPreview');
+
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            handleFiles(e.dataTransfer.files);
+        }
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            handleFiles(fileInput.files);
+        }
+    });
+
+    function handleFiles(files) {
+        Array.from(files).forEach(file => {
+            if (file.size > 25 * 1024 * 1024) {
+                showToast(`File ${file.name} exceeds 25MB limit.`, 'warning');
+                return;
+            }
+            uploadedFiles.push(file);
+        });
+        renderFileList();
+        showToast(`${files.length} document(s) attached successfully.`, 'success');
+    }
+
+    function renderFileList() {
+        fileListPreview.innerHTML = '';
+        uploadedFiles.forEach((file, index) => {
+            const item = document.createElement('div');
+            item.className = 'file-item';
+            item.innerHTML = `
+                <div class="file-item-name">
+                    <i data-lucide="file" style="width:16px;height:16px;color:#00A859;"></i>
+                    <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                </div>
+                <button type="button" class="file-item-remove" data-index="${index}">&times;</button>
+            `;
+            fileListPreview.appendChild(item);
+        });
+
+        if (window.lucide) lucide.createIcons();
+
+        document.querySelectorAll('.file-item-remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.getAttribute('data-index'));
+                uploadedFiles.splice(idx, 1);
+                renderFileList();
+            });
+        });
+    }
+
+    // Touch & Mouse Digital Signature Pad
+    canvas = document.getElementById('sigCanvas');
+    if (canvas) {
+        ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#0B6E38';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+
+        function getCanvasCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        const startDrawing = (e) => {
+            isDrawing = true;
+            const coords = getCanvasCoords(e);
+            ctx.beginPath();
+            ctx.moveTo(coords.x, coords.y);
+        };
+
+        const draw = (e) => {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const coords = getCanvasCoords(e);
+            ctx.lineTo(coords.x, coords.y);
+            ctx.stroke();
+        };
+
+        const stopDrawing = () => { isDrawing = false; };
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', stopDrawing);
+
+        document.getElementById('clearCanvasBtn').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+    }
+
+    const sigTypeSelect = document.getElementById('sigType');
+    const sigDrawWrapper = document.getElementById('sigDrawWrapper');
+    const sigTypedWrapper = document.getElementById('sigTypedWrapper');
+
+    sigTypeSelect.addEventListener('change', () => {
+        if (sigTypeSelect.value === 'typed') {
+            sigDrawWrapper.classList.add('hidden');
+            sigTypedWrapper.classList.remove('hidden');
+        } else {
+            sigDrawWrapper.classList.remove('hidden');
+            sigTypedWrapper.classList.add('hidden');
+        }
+    });
+
+    const sigDateInput = document.getElementById('sigDate');
+    if (sigDateInput) {
+        sigDateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    // Dynamic Summary Review Card (Step 5)
+    function buildSummaryReview() {
+        const summaryCard = document.getElementById('summaryReviewCard');
+        const nature = document.querySelector('input[name="submission_nature"]:checked')?.value || 'N/A';
+        const selectedAreas = Array.from(document.querySelectorAll('input[name="area_of_concern"]:checked')).map(cb => cb.value);
+        if (document.getElementById('areaOtherCheckbox').checked) {
+            const otherTxt = document.getElementById('areaOtherText').value.trim();
+            if (otherTxt) selectedAreas.push(`Other: ${otherTxt}`);
+        }
+
+        const isAnon = document.getElementById('anonymousToggle').checked;
+        const compOrg = isAnon ? 'Anonymous' : (document.getElementById('compOrg').value.trim() || 'N/A');
+        const compPerson = isAnon ? 'Anonymous' : (document.getElementById('compPerson').value.trim() || 'N/A');
+        const compEmail = isAnon ? 'N/A (Anonymous)' : (document.getElementById('compEmail').value.trim() || 'N/A');
+
+        const respOrg = document.getElementById('respOrg').value.trim() || 'N/A';
+        const respPerson = document.getElementById('respPerson').value.trim() || 'N/A';
+
+        const outcome = document.getElementById('desiredOutcome').value.trim();
+
+        summaryCard.innerHTML = `
+            <div class="review-section-title">Submission Scope</div>
+            <div class="review-grid mb-sm">
+                <div class="review-item"><label>Nature:</label><value><strong>${nature}</strong></value></div>
+                <div class="review-item"><label>Areas of Concern:</label><value>${selectedAreas.join(', ')}</value></div>
+            </div>
+
+            <div class="review-section-title">Involved Parties</div>
+            <div class="review-grid mb-sm">
+                <div class="review-item"><label>Complainant:</label><value>${compPerson} (${compOrg})</value></div>
+                <div class="review-item"><label>Contact Email:</label><value>${compEmail}</value></div>
+                <div class="review-item"><label>Respondent Individual:</label><value>${respPerson}</value></div>
+                <div class="review-item"><label>Respondent Org:</label><value>${respOrg}</value></div>
+            </div>
+
+            <div class="review-section-title">Summary & Evidence</div>
+            <div class="review-grid">
+                <div class="review-item" style="grid-column: span 2;"><label>Desired Outcome:</label><value>${outcome}</value></div>
+                <div class="review-item" style="grid-column: span 2;"><label>Attachments:</label><value>${uploadedFiles.length} file(s) attached</value></div>
+            </div>
+        `;
+    }
+
+    // Form Submission
+    wizardForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!document.getElementById('declarationConfirm').checked) {
+            showToast('Please confirm the declaration checkbox before submitting.', 'warning');
+            return;
+        }
+
+        const fullName = document.getElementById('sigFullName').value.trim();
+        if (!fullName) {
+            showToast('Please enter your Full Name for signature verification.', 'warning');
+            return;
+        }
+
+        const ticketRef = 'CSC-2026-' + Math.floor(10000 + Math.random() * 90000);
+        const nature = document.querySelector('input[name="submission_nature"]:checked')?.value || 'Grievance';
+        const selectedAreas = Array.from(document.querySelectorAll('input[name="area_of_concern"]:checked')).map(cb => cb.value);
+        const isAnon = document.getElementById('anonymousToggle').checked;
+        const compPerson = isAnon ? 'Anonymous' : (document.getElementById('compPerson').value.trim() || 'N/A');
+        const compOrg = isAnon ? 'Anonymous' : (document.getElementById('compOrg').value.trim() || 'N/A');
+        const respPerson = document.getElementById('respPerson').value.trim() || 'N/A';
+
+        const newCaseObj = {
+            ref: ticketRef,
+            date: new Date().toISOString().split('T')[0],
+            nature: nature,
+            area: selectedAreas.join('; '),
+            complainant: compPerson + (compOrg !== 'N/A' ? ` (${compOrg})` : ''),
+            respondent: respPerson,
+            status: 'Submitted - Under Secretariat Review',
+            statusBadgeClass: 'badge-info',
+            timeline: [
+                { title: 'Form Submitted & Received', date: new Date().toLocaleString(), desc: 'Annex 1 official submission logged in CSC Australia system.', completed: true, current: true },
+                { title: 'Initial Document Verification', date: 'Pending (Est 2-3 business days)', desc: 'Secretariat verification of supporting materials.', completed: false },
+                { title: 'Governance Assessment', date: 'Pending', desc: 'Assigned to CSC Grievance Board.', completed: false },
+                { title: 'Resolution Decision', date: 'Pending', desc: 'Final response & report generation.', completed: false }
+            ]
+        };
+
+        saveCaseToStorage(newCaseObj);
+
+        const modalBody = document.getElementById('modalReceiptBody');
+        modalBody.innerHTML = `
+            <div class="receipt-box text-center p-md" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem;">
+                <div class="logo-emblem mb-xs" style="margin: 0 auto; display: flex; justify-content: center;">
+                    <svg viewBox="0 0 340 85" style="height: 36px; width: auto;" aria-label="ACSC Australian Cyber Security Centre">
+                        <g fill="none" stroke="#0F1E36" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="72" x2="34" y2="16" />
+                            <path d="M 23 50 H 46 L 54 72" />
+                            <path d="M 90 28 C 66 20 62 68 90 60" />
+                            <path d="M 124 28 C 102 20 104 42 118 46 C 134 50 134 70 110 66" />
+                            <path d="M 158 28 C 134 20 130 68 158 60" />
+                        </g>
+                        <line x1="178" y1="18" x2="178" y2="68" stroke="#CBD5E1" stroke-width="2" />
+                        <text x="194" y="32" fill="#0F1E36" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="400">Australian</text>
+                        <text x="194" y="51" fill="#0F1E36" font-family="'Plus Jakarta Sans', sans-serif" font-size="17" font-weight="800">Cyber Security</text>
+                        <text x="194" y="69" fill="#0F1E36" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="400">Centre</text>
+                    </svg>
+                </div>
+                <h3 style="font-size:1.25rem; color:#0F172A;">Concrete Sustainability Council</h3>
+                <p style="font-size:0.8rem; color:#64748B;">Sydney, Australia &bull; Official Annex 1 Receipt</p>
+                <div style="margin:1.25rem 0; padding:0.85rem; background:#E6F7EF; border-radius:8px;">
+                    <span style="font-size:0.75rem; text-transform:uppercase; color:#0B6E38; font-weight:700;">Ticket Reference ID</span>
+                    <h2 style="font-family:'Space Grotesk', monospace; color:#00A859; font-size:1.85rem; letter-spacing:1px; margin-top:0.2rem;">${ticketRef}</h2>
+                </div>
+                <div style="text-align:left; font-size:0.85rem; line-height:1.7;">
+                    <p><strong>Submission Type:</strong> ${nature}</p>
+                    <p><strong>Complainant:</strong> ${compPerson}</p>
+                    <p><strong>Target Party:</strong> ${respPerson}</p>
+                    <p><strong>Date Logged:</strong> ${new Date().toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' })}</p>
+                    <p><strong>Status:</strong> <span class="badge badge-info">Submitted &bull; Initial Review</span></p>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('receiptModal').classList.remove('hidden');
+        showToast('Official Grievance Form Submitted Successfully!', 'success');
+    });
+
+    document.getElementById('closeReceiptModal').addEventListener('click', () => {
+        document.getElementById('receiptModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnDoneReceipt').addEventListener('click', () => {
+        document.getElementById('receiptModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnPrintReceipt').addEventListener('click', () => {
+        window.print();
+    });
+
+    document.getElementById('btnDownloadBlankPDF').addEventListener('click', () => {
+        showToast('Preparing printable Annex 1 Form PDF...', 'info');
+        setTimeout(() => { window.print(); }, 600);
+    });
+
+    document.getElementById('trackQuickBtn').addEventListener('click', () => {
+        document.getElementById('track-case').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Case Tracker
+    const trackSearchBtn = document.getElementById('trackSearchBtn');
+    const trackInput = document.getElementById('trackInput');
+    const trackerResultArea = document.getElementById('trackerResultArea');
+
+    function searchCase(refId) {
+        const query = refId.trim().toUpperCase();
+        const stored = getStoredCases();
+        const caseData = stored[query] || mockCases[query];
+
+        if (!caseData) {
+            trackerResultArea.innerHTML = `
+                <div class="text-center p-md" style="background:#FEF2F2; border:1px solid #FECACA; border-radius:12px; color:#991B1B; padding:1.25rem;">
+                    <i data-lucide="alert-circle" style="width:32px;height:32px;margin-bottom:0.4rem;color:#DC2626;"></i>
+                    <h4>Ticket ID "${query}" Not Found</h4>
+                    <p style="font-size:0.85rem; margin-top:0.3rem;">Check reference number. Valid sample IDs: <code>CSC-2026-1042</code>, <code>CSC-2026-3190</code>, <code>CSC-2026-7811</code>.</p>
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+            return;
+        }
+
+        let timelineHTML = caseData.timeline.map(item => {
+            let itemClass = '';
+            if (item.completed) itemClass = 'completed';
+            else if (item.current) itemClass = 'current';
+
+            return `
+                <div class="timeline-step ${itemClass}">
+                    <div class="timeline-dot">
+                        ${item.completed ? '<i data-lucide="check" style="width:12px;height:12px;"></i>' : (item.current ? '<i data-lucide="clock" style="width:12px;height:12px;"></i>' : '')}
+                    </div>
+                    <div class="timeline-title">${item.title}</div>
+                    <div class="timeline-date">${item.date}</div>
+                    <div class="timeline-desc">${item.desc}</div>
+                </div>
+            `;
+        }).join('');
+
+        trackerResultArea.innerHTML = `
+            <div class="case-detail-box">
+                <div class="case-header-row">
+                    <div>
+                        <span class="badge ${caseData.statusBadgeClass} mb-xs">${caseData.status}</span>
+                        <h3 class="case-ref-title">Reference ID: ${caseData.ref}</h3>
+                        <small style="color:#64748B;">Date Lodged: ${caseData.date}</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick="window.print()">
+                        <i data-lucide="printer"></i> Print Summary
+                    </button>
+                </div>
+
+                <div class="grid-2-col gap-md mb-lg">
+                    <div>
+                        <small style="color:#64748B; font-weight:700; text-transform:uppercase;">Submission Nature</small>
+                        <p style="font-size:0.95rem; font-weight:600; color:#0F172A;">${caseData.nature}</p>
+                    </div>
+                    <div>
+                        <small style="color:#64748B; font-weight:700; text-transform:uppercase;">Area of Concern</small>
+                        <p style="font-size:0.9rem; color:#0F172A;">${caseData.area}</p>
+                    </div>
+                    <div>
+                        <small style="color:#64748B; font-weight:700; text-transform:uppercase;">Complainant</small>
+                        <p style="font-size:0.9rem; color:#0F172A;">${caseData.complainant}</p>
+                    </div>
+                    <div>
+                        <small style="color:#64748B; font-weight:700; text-transform:uppercase;">Respondent / Targeted Party</small>
+                        <p style="font-size:0.9rem; color:#0F172A;">${caseData.respondent}</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom:1rem; font-size:1rem; color:#0F172A;">Case Progression Timeline</h4>
+                <div class="timeline">
+                    ${timelineHTML}
+                </div>
+            </div>
+        `;
+
+        if (window.lucide) lucide.createIcons();
+    }
+
+    trackSearchBtn.addEventListener('click', () => { searchCase(trackInput.value); });
+    trackInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchCase(trackInput.value); });
+
+    document.querySelectorAll('.chip-btn').forEach(chip => {
+        chip.addEventListener('click', () => {
+            const sampleId = chip.getAttribute('data-sample');
+            trackInput.value = sampleId;
+            searchCase(sampleId);
+        });
+    });
+
+    searchCase('CSC-2026-1042');
+
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        let iconName = type === 'success' ? 'check-circle' : (type === 'warning' ? 'alert-triangle' : 'info');
+        toast.innerHTML = `<i data-lucide="${iconName}" style="width:18px;height:18px;"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(100%)';
+            toast.style.transition = 'all 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+});
+    </script>
+</body>
+</html>
